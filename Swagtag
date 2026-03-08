@@ -1,0 +1,435 @@
+import { useState } from "react";
+
+const phases = [
+  {
+    id: 1,
+    title: "Brand Foundation & Strategy",
+    icon: "◈",
+    color: "#FF3D00",
+    duration: "Week 1",
+    sections: [
+      {
+        heading: "Brand Identity Definition",
+        items: [
+          "Brand name: Swagtag.co — domain-first, streetwear DNA",
+          "Tagline options: 'Wear the Statement' / 'Tag Yourself' / 'Drip Certified'",
+          "Target audience: 16–30 urban trendsetters, hypebeasts, culture-conscious buyers",
+          "Brand voice: Bold, confident, unapologetic — short punchy copy only",
+          "Color palette: Pitch black (#0A0A0A), Electric white (#F5F5F0), Acid yellow (#E8FF00), Chrome silver (#C0C0C0)",
+          "Typography: Display — clash of loud condensed sans + script. Body — clean mono or grotesque",
+        ],
+      },
+      {
+        heading: "Competitor Analysis (Gemini Prompt)",
+        items: [
+          "Prompt Gemini: 'Analyze top 10 branded streetwear e-commerce sites. List UX patterns, CTA placements, hero section types, and conversion triggers used by Supreme, Palace, Off-White, FEAR OF GOD'",
+          "Extract: scroll behavior, product card design, checkout flow length, scarcity tactics, social proof placement",
+          "Map gaps Swagtag.co can exploit for differentiation",
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Site Architecture & Pages",
+    icon: "⬡",
+    color: "#6200EA",
+    duration: "Week 1–2",
+    sections: [
+      {
+        heading: "Core Pages to Build",
+        items: [
+          "/ — Homepage (hero, featured drops, social proof, newsletter CTA)",
+          "/shop — All Products grid with filter/sort",
+          "/collections/[name] — Category pages (hoodies, tees, accessories, collab drops)",
+          "/product/[slug] — PDP (product detail page — highest conversion priority)",
+          "/lookbook — Editorial photo stories, styled shoots",
+          "/about — Brand story, values, founding narrative",
+          "/cart + /checkout — Frictionless, minimal steps",
+          "/account — Order history, wishlist, loyalty points",
+          "/drops — Upcoming releases with countdown timers",
+        ],
+      },
+      {
+        heading: "Navigation Structure",
+        items: [
+          "Sticky top nav: Logo | Shop | Drops | Lookbook | Search icon | Cart icon | Account",
+          "Mobile: Hamburger → full-screen slide-in menu with featured drop image",
+          "Footer: Newsletter signup | Social links | Size guide | Returns | About | Contact",
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "High-Converting Page Elements",
+    icon: "◉",
+    color: "#00BFA5",
+    duration: "Week 2",
+    sections: [
+      {
+        heading: "Homepage Hero (Above the Fold)",
+        items: [
+          "Full-bleed video or editorial photo — model in motion, urban setting",
+          "Oversized headline — 2–3 words max, e.g. 'NEW DROP IN.' or 'SWAGTAG SS25'",
+          "Single CTA button: 'SHOP NOW' or 'GET THE DROP' — high contrast, large",
+          "Countdown timer if drop is active — creates urgency immediately",
+          "No clutter — negative space signals premium brand",
+        ],
+      },
+      {
+        heading: "Product Detail Page (PDP) — Conversion Core",
+        items: [
+          "Product images: 6+ angles, flat lay, model shot, detail close-up, lifestyle context",
+          "Size selector with visual size guide modal (reduces returns)",
+          "Scarcity indicator: 'Only 4 left in your size' — Gemini can generate dynamic copy",
+          "Social proof: Star rating + photo reviews from real customers",
+          "Sticky 'Add to Cart' CTA that follows scroll on mobile",
+          "Upsell block: 'Complete the look' — 2–3 complementary items",
+          "'Free shipping on orders over ₱1,500' — anchored below price",
+          "Accordion sections: Description | Sizing & Fit | Materials | Shipping & Returns",
+        ],
+      },
+      {
+        heading: "Trust & Conversion Boosters",
+        items: [
+          "Trust badges: Secure checkout | Free returns | Authentic brand guarantee",
+          "Live activity feed: 'Jordan from Cebu just copped the Black Oversized Tee'",
+          "Instagram feed integration — real UGC showing real people wearing Swagtag",
+          "Email capture popup: 10% off first order — triggers after 30 sec or exit intent",
+          "Loyalty program teaser: 'Earn SwagPoints on every purchase'",
+        ],
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Google AI Studio Build Plan",
+    icon: "◈",
+    color: "#FF6D00",
+    duration: "Week 2–3",
+    sections: [
+      {
+        heading: "Setting Up AI Studio for Swagtag",
+        items: [
+          "Create project in Google AI Studio at aistudio.google.com",
+          "Select model: Gemini 2.0 Flash Experimental (fast iteration) or Gemini 1.5 Pro for complex outputs",
+          "Set up API key and connect to your frontend framework (Next.js recommended)",
+          "Enable Gemini API in Google Cloud Console for production use",
+        ],
+      },
+      {
+        heading: "Gemini Prompts for Site Generation",
+        items: [
+          "HERO COPY: 'Write 5 hero section headlines for a streetwear brand called Swagtag.co. Tone: bold, youth culture, 3 words max. Include one subheadline under 12 words.'",
+          "PRODUCT DESCRIPTIONS: 'Write a 80-word product description for a black oversized heavyweight tee. Brand voice: confident, streetwear, zero fluff. Include fit, fabric weight, and cultural positioning.'",
+          "SEO METADATA: 'Generate SEO title and meta description for Swagtag.co product page: [product name]. Target keywords: branded streetwear Philippines, oversized tees, hype fashion.'",
+          "EMAIL SEQUENCES: 'Write a 3-email welcome sequence for a streetwear brand. Email 1: brand story. Email 2: bestsellers with social proof. Email 3: urgency offer.'",
+          "LOOKBOOK COPY: 'Write editorial captions for a streetwear lookbook shoot in urban Cebu. Tone: raw, cinematic, aspirational. Max 15 words per caption.'",
+        ],
+      },
+      {
+        heading: "Gemini 1.5 Pro Advanced Use Cases",
+        items: [
+          "Feed Gemini your product catalog CSV → generate all product descriptions in bulk",
+          "Input competitor URLs → get gap analysis and positioning recommendations",
+          "Use multimodal input: upload product photos → Gemini generates alt text, styling suggestions, and social captions",
+          "Build a chatbot trained on your FAQ, size guide, and shipping policy for 24/7 customer support",
+          "A/B test copy variations: prompt Gemini for 3 versions of each CTA, headline, and email subject line",
+        ],
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: "Tech Stack & Tools",
+    icon: "⬡",
+    color: "#1565C0",
+    duration: "Week 1",
+    sections: [
+      {
+        heading: "Recommended Stack",
+        items: [
+          "Frontend: Next.js 14 (App Router) — fast, SEO-optimized, React-based",
+          "Styling: Tailwind CSS + custom CSS for brand-specific aesthetics",
+          "E-commerce: Shopify Headless (Storefront API) OR WooCommerce — for inventory, orders, payments",
+          "CMS: Sanity.io or Contentful — manage lookbook, blog, drops without code",
+          "Hosting: Vercel (pairs perfectly with Next.js, auto-deploy from GitHub)",
+          "AI: Google AI Studio API (Gemini) — for copy, chat support, personalization",
+          "Payments: PayMongo (PH-focused) + GCash, Maya, credit cards",
+          "Email: Klaviyo or Mailchimp — for automated drip campaigns",
+          "Analytics: Google Analytics 4 + Hotjar heatmaps for conversion optimization",
+        ],
+      },
+      {
+        heading: "Performance Targets (for high conversion)",
+        items: [
+          "Core Web Vitals: LCP < 2.5s | CLS < 0.1 | FID < 100ms",
+          "Mobile-first design — 70%+ of fashion shoppers browse on phone",
+          "Image optimization: WebP format, lazy loading, CDN delivery",
+          "Checkout: maximum 3 steps — shipping → payment → confirm",
+          "Page load under 2 seconds on 4G connection",
+        ],
+      },
+    ],
+  },
+  {
+    id: 6,
+    title: "Launch & Growth Strategy",
+    icon: "◉",
+    color: "#AD1457",
+    duration: "Week 4+",
+    sections: [
+      {
+        heading: "Pre-Launch (2 weeks before)",
+        items: [
+          "Build hype landing page: email waitlist + countdown + 'First drop coming soon'",
+          "Seed social media: TikTok, Instagram Reels — behind the scenes content",
+          "Micro-influencer seeding: send 5–10 pieces to Filipino streetwear creators",
+          "Set up Google Search Ads for brand name + category keywords",
+          "Configure abandoned cart emails (biggest single revenue recovery lever)",
+        ],
+      },
+      {
+        heading: "Post-Launch Conversion Optimization",
+        items: [
+          "Weekly Gemini prompt: analyze sales data, suggest copy tweaks and merchandising changes",
+          "Run heatmap analysis on PDP — identify where users drop off",
+          "Test two hero images A/B every 2 weeks",
+          "Launch loyalty program: SwagPoints for purchases, reviews, referrals",
+          "Monthly 'Drop Calendar' — builds return visit habit and urgency culture",
+          "Retargeting ads: Facebook/Instagram pixel on all product pages",
+        ],
+      },
+    ],
+  },
+];
+
+export default function SwagtagPlan() {
+  const [activePhase, setActivePhase] = useState(0);
+  const [expandedSections, setExpandedSections] = useState({});
+
+  const toggleSection = (phaseId, idx) => {
+    const key = `${phaseId}-${idx}`;
+    setExpandedSections(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const phase = phases[activePhase];
+
+  return (
+    <div style={{
+      background: "#0A0A0A",
+      minHeight: "100vh",
+      fontFamily: "'Courier New', monospace",
+      color: "#F5F5F0",
+      padding: "0",
+      overflowX: "hidden",
+    }}>
+      {/* Header */}
+      <div style={{
+        background: "#0A0A0A",
+        borderBottom: "1px solid #222",
+        padding: "20px 32px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        position: "sticky",
+        top: 0,
+        zIndex: 100,
+      }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
+          <span style={{
+            fontSize: "22px",
+            fontWeight: "900",
+            letterSpacing: "-1px",
+            fontFamily: "Impact, 'Arial Black', sans-serif",
+            color: "#E8FF00",
+          }}>SWAGTAG.CO</span>
+          <span style={{ fontSize: "11px", color: "#555", letterSpacing: "3px", textTransform: "uppercase" }}>
+            Website Build Plan
+          </span>
+        </div>
+        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          {["Gemini AI", "Google AI Studio", "6 Phases"].map((tag, i) => (
+            <span key={i} style={{
+              background: "#1A1A1A",
+              border: "1px solid #333",
+              padding: "4px 10px",
+              fontSize: "10px",
+              letterSpacing: "2px",
+              textTransform: "uppercase",
+              color: "#888",
+            }}>{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* Phase Nav */}
+      <div style={{
+        display: "flex",
+        overflowX: "auto",
+        padding: "0 32px",
+        borderBottom: "1px solid #1A1A1A",
+        background: "#0D0D0D",
+        gap: "0",
+      }}>
+        {phases.map((p, i) => (
+          <button key={p.id} onClick={() => setActivePhase(i)} style={{
+            background: "none",
+            border: "none",
+            borderBottom: activePhase === i ? `2px solid ${p.color}` : "2px solid transparent",
+            padding: "16px 24px",
+            cursor: "pointer",
+            color: activePhase === i ? "#F5F5F0" : "#444",
+            fontFamily: "inherit",
+            fontSize: "11px",
+            letterSpacing: "2px",
+            textTransform: "uppercase",
+            whiteSpace: "nowrap",
+            transition: "all 0.2s",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+          }}>
+            <span style={{ color: activePhase === i ? p.color : "#333", fontSize: "14px" }}>{p.icon}</span>
+            {p.title.split(" ").slice(0, 2).join(" ")}
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px 32px" }}>
+        {/* Phase Header */}
+        <div style={{
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          marginBottom: "48px",
+          borderLeft: `3px solid ${phase.color}`,
+          paddingLeft: "24px",
+        }}>
+          <div>
+            <div style={{ fontSize: "11px", letterSpacing: "4px", color: "#555", marginBottom: "8px", textTransform: "uppercase" }}>
+              Phase {phase.id} · {phase.duration}
+            </div>
+            <h1 style={{
+              fontSize: "36px",
+              fontWeight: "900",
+              fontFamily: "Impact, 'Arial Black', sans-serif",
+              letterSpacing: "-1px",
+              margin: 0,
+              lineHeight: 1.1,
+            }}>{phase.title.toUpperCase()}</h1>
+          </div>
+          <span style={{
+            fontSize: "64px",
+            color: phase.color,
+            opacity: 0.3,
+            fontFamily: "Impact, sans-serif",
+            lineHeight: 1,
+          }}>{phase.icon}</span>
+        </div>
+
+        {/* Sections */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          {phase.sections.map((section, idx) => {
+            const key = `${phase.id}-${idx}`;
+            const isOpen = expandedSections[key] !== false;
+            return (
+              <div key={idx} style={{
+                background: "#111",
+                border: "1px solid #1E1E1E",
+                overflow: "hidden",
+              }}>
+                <button onClick={() => toggleSection(phase.id, idx)} style={{
+                  width: "100%",
+                  background: "none",
+                  border: "none",
+                  padding: "20px 24px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  color: "#F5F5F0",
+                  fontFamily: "inherit",
+                  textAlign: "left",
+                }}>
+                  <span style={{
+                    fontSize: "13px",
+                    fontWeight: "700",
+                    letterSpacing: "2px",
+                    textTransform: "uppercase",
+                    color: phase.color,
+                  }}>{section.heading}</span>
+                  <span style={{ color: "#444", fontSize: "18px" }}>{isOpen ? "−" : "+"}</span>
+                </button>
+                {isOpen && (
+                  <div style={{ padding: "0 24px 24px" }}>
+                    {section.items.map((item, j) => {
+                      const isPrompt = item.startsWith("Prompt") || item.startsWith("HERO") || item.startsWith("PRODUCT") || item.startsWith("SEO") || item.startsWith("EMAIL") || item.startsWith("LOOK") || item.startsWith("Feed") || item.startsWith("Input") || item.startsWith("Use") || item.startsWith("Build") || item.startsWith("A/B");
+                      return (
+                        <div key={j} style={{
+                          display: "flex",
+                          gap: "16px",
+                          padding: "10px 0",
+                          borderBottom: j < section.items.length - 1 ? "1px solid #1A1A1A" : "none",
+                          alignItems: "flex-start",
+                        }}>
+                          <span style={{
+                            color: isPrompt ? "#E8FF00" : phase.color,
+                            fontSize: "10px",
+                            marginTop: "4px",
+                            flexShrink: 0,
+                            fontWeight: "900",
+                          }}>{isPrompt ? "▸ AI" : "→"}</span>
+                          <span style={{
+                            fontSize: "13px",
+                            lineHeight: "1.6",
+                            color: isPrompt ? "#E8FF00" : "#B0B0A8",
+                            fontFamily: isPrompt ? "'Courier New', monospace" : "inherit",
+                          }}>{item}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Phase Nav Footer */}
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: "48px", paddingTop: "24px", borderTop: "1px solid #1A1A1A" }}>
+          <button onClick={() => setActivePhase(Math.max(0, activePhase - 1))}
+            disabled={activePhase === 0}
+            style={{
+              background: "none",
+              border: "1px solid #222",
+              color: activePhase === 0 ? "#333" : "#F5F5F0",
+              padding: "12px 24px",
+              cursor: activePhase === 0 ? "default" : "pointer",
+              fontFamily: "inherit",
+              fontSize: "11px",
+              letterSpacing: "2px",
+            }}>← PREV PHASE</button>
+          <span style={{ color: "#333", fontSize: "11px", letterSpacing: "2px", alignSelf: "center" }}>
+            {activePhase + 1} / {phases.length}
+          </span>
+          <button onClick={() => setActivePhase(Math.min(phases.length - 1, activePhase + 1))}
+            disabled={activePhase === phases.length - 1}
+            style={{
+              background: activePhase === phases.length - 1 ? "none" : phase.color,
+              border: `1px solid ${activePhase === phases.length - 1 ? "#222" : phase.color}`,
+              color: activePhase === phases.length - 1 ? "#333" : "#0A0A0A",
+              padding: "12px 24px",
+              cursor: activePhase === phases.length - 1 ? "default" : "pointer",
+              fontFamily: "inherit",
+              fontSize: "11px",
+              letterSpacing: "2px",
+              fontWeight: "900",
+            }}>NEXT PHASE →</button>
+        </div>
+      </div>
+    </div>
+  );
+}
